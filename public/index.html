@@ -189,7 +189,7 @@ fieldset{border:0;margin:12px 0 0;padding:0}
  </div>
 </main>
 <button id="snd" aria-label="Music" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 15.500V4.500L16 2.500V13.500"/><ellipse cx="4.800" cy="15.500" rx="2.300" ry="1.800" fill="currentColor"/><ellipse cx="13.800" cy="13.500" rx="2.300" ry="1.800" fill="currentColor"/><path class="off" d="M1.500 1.500L18.500 18.500"/></svg></button>
-<audio id="tune" src="assets/music.mp3" loop preload="auto"></audio>
+<audio id="tune" src="assets/music.mp3" loop preload="auto" muted></audio>
 <nav id="nav" aria-label="Scenes"></nav>
 
 <script>
@@ -442,8 +442,8 @@ async function part(){
 {const tune=$("#tune"),b=$("#snd");let want=true;
  const show=()=>b.setAttribute("aria-pressed",String(!tune.paused)),play=()=>tune.play().then(show,show);
  tune.volume=.55;
- const first=e=>{if(want&&tune.paused&&!e.target.closest?.("#snd"))play()};for(const k of["pointerup","touchend","keydown","click"])addEventListener(k,first,true);
- b.onclick=()=>{want=tune.paused;want?play():tune.pause();show()};
+ const first=e=>{if(want&&!e.target.closest?.("#snd")){tune.muted=false;play()}};for(const k of["pointerup","touchend","keydown","click"])addEventListener(k,first,true);
+ b.onclick=()=>{want=tune.paused;if(want){tune.muted=false;play()}else tune.pause();show()};
  tune.addEventListener("pause",show);document.addEventListener("visibilitychange",()=>{if(document.hidden)tune.pause();else if(want&&tune.played.length)play()})}
 /* ---- guest lookup via Airtable ---- */
 let guestName="";
