@@ -8,7 +8,7 @@ export default async (req) => {
   const name = String(data.name || "").trim().slice(0, 100);
   if (!name) return new Response("Missing name", { status: 400 });
 
-  const fields = { Name: name };
+  const fields = { Name: name, "RSVP Received": true };
   for (const k of ["grah", "haldi", "wedding"]) {
     if (k in data) fields[{ grah: "Grah Shanti", haldi: "Haldi", wedding: "Wedding" }[k]] = !!data[k];
   }

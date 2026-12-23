@@ -20,8 +20,23 @@ const MIME = {
 
 const fn = await import("./netlify/functions/rsvp.mjs");
 const guestsFn = await import("./netlify/functions/guests.mjs");
+const lookupFn = await import("./netlify/functions/lookup.mjs");
 
 createServer(async (req, res) => {
+  if (req.method === "GET" && req.url.startsWith("/api/lookup")) {
+    try {
+      const request = new Request("http://localhost" + req.url);
+      const response = await lookupFn.default(request);
+      res.writeHead(response.status, { "content-type": "application/json" });
+      res.end(await response.text());
+    } catch (e) {
+      console.error(e);
+      res.writeHead(500);
+      res.end("Server error");
+    }
+    return;
+  }
+
   if (req.method === "GET" && req.url.startsWith("/api/guests")) {
     try {
       const request = new Request("http://localhost/api/guests");

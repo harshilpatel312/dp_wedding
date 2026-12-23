@@ -37,34 +37,6 @@ img{display:block;max-width:none;-webkit-user-drag:none;user-select:none}
 #intro.in .tr{opacity:1}
 #intro .tr img{height:100%;transform-origin:50% 100%;animation:sway var(--t) ease-in-out infinite;--a:.8deg}
 </style>
-<style>
-/* Before the bagh: the belly band's sage lattice fills the page, and its peaked label holds the names
-   and the one blank the guest fills in to open their invitation. */
-#gate{position:fixed;inset:0;z-index:30;overflow-y:auto;background:#babe9a url(data:image/webp;base64,UklGRgoEAABXRUJQVlA4IP4DAAAQGgCdASp4AHgAPikSiEKhoSERy22sGAKEtIUPS92Wn/bexwKljG9Y7T3PefG8M+0t/bd5Ewv/nfYAmBKk5gf/i8i/49/tvYI/l39S/535ofC59////+qv6pexmBHWDjwVi2AzEs1amtaZ2ZIOWeFL551i/wN2rCkMm5tcrg7nOjYchIv9LvMbStEFQhaWSJSzMF3RiTuedOc80ECN5UJkHe39r2yNbNZ4RiW5KOihljTX8eFRW+XT/N/Dk1/iI/Z1kVQmpqcIKPRuhbP/hnmJAjdx/AbExPcAAP6rx/kbKey2Pgt36C/IzUUkKLoiI3/TE0EmeX/gpZS2KUbMjlL/c0raejzyQv2pTPgf/hX5rVQmVMZ2SR7L8j3taUun3JBGkRi12cuLFhN//xbDX9gf97O4xAE1fk2x+IT/V24/qk99TLIeUJsi1vMfLc1cTAFStWRGruFmE7vsapyh2XL0rrXug02WS6Ikwkr4XO0vk3MeFQeRxED4GIyWP/AXeAuZ5qbbNC18o5zzhc84/+U8SMOlWyJbHAIpSKuybOHtLLWw/od+Yaf/+U1/h5+LLhHnjHIYQ/a/p8z9KtOe8SXTiMxuJBgn/R//xdb/+RX9QdQvsrZSTghRrmuM1axadXXDMJ8fqnW7n9g6eyK1M9zh09iVawe+hG0a2Cax4MQY3b1/xAPG6b8HXTf2xNZudCOeq2/yofxrm2Pg+WlNQgXsmWsRqY9/GUFtqYdAJbCZKGvTz9k73qXYSY+L5gmfqFjooHkMJgseedIGMWVCWz5savC0RTu7iSg0Ty/R2aF17g+hAZgdx4DlbD8HYejo1qR+hI0i0e7frLnLnmZhoDKyqj3Ui8BMBJ6vjUYsee2UOnR8YYAtJa4j9TsBSWrc6vsrnw9iMZ5ruFl2CHRJTHqJr283SJG9NUAdN8udKn4DxEQ4izFYP84UvTN6R8ZaNvElvfqopu9YPz04aJyHjc1OaY8WU118RD+aXN3nzHlby0DVR7OMWd+m3wkvFmIQyx2fQ7W+8sn8smhBjMyZ9r129b8TvNvJBkmmp2pZawBee65vH1whGIqrdhMVs3nTfFjen41GLHntlDp0fGDrYarj+/ApgFzAgKsfn0nqsSHdMhiePgyLtuX/x4KfQHoY2vlvgdOvGIh+1P64If+ADOKnhaGf/+S77URJHMXQsfQwdhQurw5eAyecbOP76eiJ8xmILYmUj/v3RDDjYUSjjFHXGIndO+zwj3oZPEm6zbZoXwN5QllWwivrVgVzTBCNMs7OzGYfSzO6DI5fgS2Zin4zD1l2Hxd8ClYvrUAAIX8rf59/jx6m2S7fnMcJUWtAfOP2TzuTwjX/iwbEgEAAAA==) 0 0/clamp(30px,4.4svh,40px);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));transition:opacity .8s}
-#gate.out{opacity:0;pointer-events:none}
-#gate.out .lbl{transform:scale(1.04);transition:transform .8s}
-.gin{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,4svh,36px);width:100%}
-.lbl{--pk:clamp(14px,2.8svh,24px);width:min(100%,440px);background:#515a2f;padding:3px;clip-path:polygon(0 var(--pk),50% 0,100% var(--pk),100% calc(100% - var(--pk)),50% 100%,0 calc(100% - var(--pk)));box-shadow:0 0 0 1px #515a2f}
-#gf{background:#f4f2e7;clip-path:polygon(0 calc(var(--pk) - 1px),50% 0,100% calc(var(--pk) - 1px),100% calc(100% - var(--pk) + 1px),50% 100%,0 calc(100% - var(--pk) + 1px));display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--pk) + clamp(16px,3svh,28px)) clamp(18px,6vw,36px) calc(var(--pk) + clamp(8px,1.6svh,16px))}
-#gf h1{margin:0;font:400 clamp(20px,5.8vw,30px)/1.1 "Times New Roman",Times,"Libre Baskerville",serif;letter-spacing:.1em;color:#ba4b55;white-space:nowrap}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#key{display:block;width:100%;height:48px;margin-top:clamp(14px,2.8svh,24px);border:0;border-bottom:1px solid var(--maroon);background:none;font:400 17px var(--serif);color:var(--maroon);border-radius:0;text-align:center}
-#key::placeholder{color:#6c6e4c;opacity:1;font-size:clamp(13px,3.9vw,15px)}
-#key:focus{outline:0;border-bottom-width:2px}#key:focus::placeholder{opacity:.55}
-#gb{margin-top:16px;align-self:stretch;min-height:44px}#gb[aria-busy=true]{opacity:.7}
-#gmsg{min-height:2.8em;margin:8px 0 0;font-size:13.5px;line-height:1.4;color:var(--olive)}#gmsg.err{color:var(--maroon)}
-</style>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
- <div class="gin">
-  <div class="lbl"><form id="gf" novalidate>
-   <h1 id="gateT">DHRUVIL &amp; ANUSHKA</h1>
-   <label class="vh" for="key">Your mobile number, email or name</label>
-   <input id="key" placeholder="Your mobile number, email or name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="120" enterkeyhint="go">
-   <button class="btn hex" id="gb">Open my invitation</button>
-   <p id="gmsg" role="status"></p>
-  </form></div>
- </div>
-</div>
 <div id="intro" aria-hidden="true"></div>
 
 <style>
@@ -147,14 +119,17 @@ img{display:block;max-width:none;-webkit-user-drag:none;user-select:none}
 #rsvp h2{font:400 clamp(20px,calc(var(--u)*3.2),28px)/1.3 var(--serif);color:var(--maroon);text-align:center;margin:0 0 .5em}
 label,legend{font-size:14px;color:var(--olive);padding:0}
 fieldset{border:0;margin:12px 0 0;padding:0}
-#who{display:block;width:100%;height:44px;margin-top:2px;border:0;border-bottom:1px solid var(--maroon);background:none;font-size:17px;color:var(--maroon);border-radius:0}
-#who:focus{outline:0;border-bottom-width:2px}
+.rlabel{font-size:14px;color:var(--olive);margin:0;padding:0}
+#who{margin:2px 0 0;padding-bottom:6px;border-bottom:1px solid var(--maroon);font-size:17px;color:var(--maroon)}
 .tick{display:flex;align-items:center;gap:8px;min-height:52px;border-bottom:1px solid #e6dcc6}
 .tick label{flex:1;display:flex;align-items:center;gap:12px;min-height:48px;font-size:15px;line-height:1.25;color:var(--maroon);cursor:pointer}
 .tick label span{display:flex;flex-direction:column}
-.tick input{appearance:none;width:15px;height:15px;margin:0 4px;rotate:45deg;border:1.5px solid var(--moss);flex:none;cursor:pointer}
-.tick input:checked{background:var(--maroon);border-color:var(--maroon)}
+.tick input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tick input:checked~span{opacity:1}.tick input:not(:checked)~span{opacity:.55}
 .tick small{font-size:13px;color:var(--olive)}
+.yn{display:flex;gap:2px;flex:none;margin-left:auto}
+.yn b{font-size:12px;font-weight:400;padding:3px 8px;border-radius:3px;color:var(--olive);cursor:pointer;line-height:1.3}
+.yn b.on{background:var(--maroon);color:#fff}
 /* guests for this function */
 .step{display:flex;align-items:center;flex:none;transition:opacity .2s}.step.off{opacity:.3}
 .step button{width:40px;height:44px;font-size:21px;color:var(--maroon)}.step button:disabled{cursor:default}
@@ -171,17 +146,34 @@ fieldset{border:0;margin:12px 0 0;padding:0}
 .endcard .fam{font-style:normal;margin-top:.5em;font-size:clamp(15px,calc(var(--u)*2.3),21px);letter-spacing:.26em;text-transform:uppercase;color:var(--maroon)}
 #notme{display:block;margin:2px auto 0;min-height:44px;font-size:13.5px;color:var(--olive);text-decoration:underline;text-underline-offset:4px}
 #say{font-size:13.5px;line-height:1.45;margin:8px 0 0;text-align:center;min-height:2.9em}#say.err{color:var(--maroon)}
+#namecard{width:min(90vw,440px);display:flex;flex-direction:column;align-items:center;text-align:center}
+#namecard h2{font:400 clamp(20px,calc(var(--u)*3.2),28px)/1.3 var(--serif);color:var(--maroon);margin:0 0 .3em}
+#namecard .sub{font-size:clamp(13px,calc(var(--u)*2),16px);color:var(--olive);margin:0 0 1.5em;font-style:italic}
+#namecard form{background:var(--cream);padding:clamp(16px,calc(var(--u)*2.6),28px) clamp(14px,4vw,28px);width:100%}
+#gname{display:block;width:100%;height:48px;border:0;border-bottom:1px solid var(--maroon);background:none;font:400 17px var(--serif);color:var(--maroon);border-radius:0;text-align:center}
+#gname::placeholder{color:#6c6e4c;opacity:1;font-size:clamp(13px,3.9vw,15px)}
+#gname:focus{outline:0;border-bottom-width:2px}#gname:focus::placeholder{opacity:.55}
+#gfind{margin-top:16px;align-self:stretch;width:100%;min-height:44px}#gfind[aria-busy=true]{opacity:.7}
+#gmsg{min-height:2.8em;margin:8px 0 0;font-size:13.5px;line-height:1.4;color:var(--olive);text-align:center}#gmsg.err{color:var(--maroon)}
 </style>
 
 <main id="walk" tabindex="-1" aria-label="Wedding invitation, swipe sideways">
  <div id="track">
   <div class="stage" id="rear"></div>
   <div id="panels">
+   <section class="panel" data-n="Welcome" id="namepanel">
+    <div id="namecard"><h2>DHRUVIL &amp; ANUSHKA</h2><p class="sub">You are warmly invited</p><form id="nameform" novalidate>
+     <label for="gname" style="font-size:14px;color:var(--olive)">Enter your name to open your invitation</label>
+     <input id="gname" placeholder="Your name as on the invitation" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="120" enterkeyhint="go">
+     <button class="btn hex" id="gfind" type="submit">Find my invitation</button>
+     <p id="gmsg" role="status"></p>
+    </form></div>
+   </section>
    <!-- the invitation and the ceremonies are written here by the script -->
    <section class="panel" data-n="RSVP" id="last">
     <div id="rsvp"><form novalidate>
       <h2>Kindly RSVP</h2>
-      <label for="who">Your name</label><input id="who" autocomplete="name" maxlength="80">
+      <p class="rlabel">Your name</p><p id="who"></p>
       <fieldset><legend>We will be there for</legend><span id="ticks"></span></fieldset>
       <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">
       <button class="btn hex" id="send" type="submit">Send RSVP</button>
@@ -200,7 +192,6 @@ fieldset{border:0;margin:12px 0 0;padding:0}
 <audio id="tune" src="assets/music.mp3" loop preload="auto"></audio>
 <nav id="nav" aria-label="Scenes"></nav>
 
-<script src="assets/guests.js" onerror=""></script>
 <script>
 /* ============ EDIT HERE ============ */
 // Weekdays are worked out from these dates, so they can never disagree.
@@ -245,21 +236,26 @@ const ceremony=e=>{const d=day(e),[t,dy]=e.title,top=BOX[t][1]+dy,end=BOX[e.foot
 /* ---- scenes ---- */
 let ON=[],THEMES=[],panels=[],N=0;const walk=$("#walk");
 function scenes(keys){ON=keys.filter(k=>EVENTS[k]).map(k=>EVENTS[k]);
- THEMES=[0,...ON.map(e=>e.theme),4,5];document.querySelectorAll(".made").forEach(n=>n.remove());
- $("#last").insertAdjacentHTML("beforebegin",invitation()+ON.map(ceremony).join(""));
- panels=[...document.querySelectorAll(".panel")];N=panels.length;$("#track").style.width=N*100+"vw";
- $("#ticks").innerHTML=ON.map((e,i)=>`<div class="tick"><label for="t${i}"><input type="checkbox" id="t${i}" checked><span>${e.name}<small>${fmt(day(e),{weekday:"short"})} ${day(e).getDate()} ${fmt(day(e),{month:"short"})}</small></span></label></div>`).join("");
+ document.querySelectorAll(".made").forEach(n=>n.remove());
+ if(ON.length){THEMES=[6,0,...ON.map(e=>e.theme),4,5];
+  $("#last").hidden=false;document.querySelector(".panel.end").hidden=false;
+  $("#last").insertAdjacentHTML("beforebegin",invitation()+ON.map(ceremony).join(""));
+  $("#ticks").innerHTML=ON.map((e,i)=>`<div class="tick"><label for="t${i}"><input type="checkbox" id="t${i}" checked><span>${e.name}<small>${fmt(day(e),{weekday:"short"})} ${day(e).getDate()} ${fmt(day(e),{month:"short"})}</small></span></label><span class="yn"><b data-t="${i}" data-v="1" class="on">Yes</b><b data-t="${i}" data-v="0">No</b></span></div>`).join("");
+ }else{THEMES=[6];$("#last").hidden=true;document.querySelector(".panel.end").hidden=true}
+ panels=[...document.querySelectorAll(".panel:not([hidden])")];N=panels.length;$("#track").style.width=N*100+"vw";
  $("#nav").innerHTML=`<button class="ar" id="prev" aria-label="Previous scene">${arrow("M12 2L5 9L12 16")}</button>`+panels.map((p,i)=>`<button class="dot" data-i="${i}" aria-label="${p.dataset.n}"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 0L28.5 6.1H37.9V15.5L44 22L37.9 28.5V37.9H28.5L22 44L15.5 37.9H6.1V28.5L0 22L6.1 15.5V6.1H15.5Z"/></svg></button>`).join("")+`<button class="ar" id="next" aria-label="Next scene">${arrow("M6 2L13 9L6 16")}</button>`;
  rsvp()}
 
 /* ---- RSVP ---- */
 $("#panels").addEventListener("focusin",e=>{const i=panels.indexOf(e.target.closest(".panel"));if(open&&i>=0&&i!==now())go(i)});
 function rsvp(){const on=ON.map((e,i)=>[e,i]).filter(([e,i])=>$("#t"+i).checked);
- $("#send").textContent=on.length?"Send RSVP":"Send regrets"}
+ $("#send").textContent=on.length?"Send RSVP":"Send regrets";
+ document.querySelectorAll(".yn").forEach(yn=>{const bs=yn.querySelectorAll("b"),t=$("#t"+bs[0].dataset.t),c=t&&t.checked;bs[0].classList.toggle("on",c);bs[1].classList.toggle("on",!c)})}
 $("#rsvp").addEventListener("input",rsvp);
+$("#ticks").addEventListener("click",e=>{const b=e.target.closest(".yn b");if(!b)return;const t=$("#t"+b.dataset.t);if(!t)return;t.checked=b.dataset.v==="1";rsvp()});
 $("#rsvp form").onsubmit=async e=>{e.preventDefault();
- const n=$("#who").value.trim();
- if(!n){$("#say").textContent="Please write your name so the family knows who is replying.";$("#say").className="err";$("#who").focus();return}
+ const n=$("#who").textContent.trim();
+ if(!n)return;
  if(document.querySelector("[name=website]").value)return;
  const btn=$("#send");btn.setAttribute("aria-busy","true");btn.disabled=true;
  $("#say").textContent="Sending\u2026";$("#say").className="";
@@ -315,8 +311,8 @@ const PLAYERS={tabla:{play:"tabla",c:"#fbf0da",cd:"#e6d3ad",t:"#b52a45",td:"#861
 /* ---- the garden ----
    plant: [theme, edge l|c|r, x, bottom, height, picture, flip], lengths in --u units
    themes: 0 invitation, 1 Grah Shanti, 2 Haldi, 3 Wedding, 4 RSVP, 5 the ending */
-const SKY=["#fbe3e7","#fdf0cb","#f6d9bb","#dfe3c9","#fbf3e2","#fffaf3"],FAR=["#dbddc8","#dfe0bd","#d9cfa8","#c0cba7","#d6dabd","#dfe1cf"],NEAR=["#bcc8a9","#c3c998","#bfb685","#9fae84","#b7c09a","#c2c9ae"],FLOOR=["#edbacb","#fbd48f","#c48d6e","#a3a27f","#c0bb97","#cfcfb4"];
-const TRAIL=["#942136","#7c3f00","#54200c","#2f3717","#515a2f","#515a2f"];   // scene marker colour on each floor
+const SKY=["#fbe3e7","#fdf0cb","#f6d9bb","#dfe3c9","#fbf3e2","#fffaf3","#fbe3e7"],FAR=["#dbddc8","#dfe0bd","#d9cfa8","#c0cba7","#d6dabd","#dfe1cf","#dbddc8"],NEAR=["#bcc8a9","#c3c998","#bfb685","#9fae84","#b7c09a","#c2c9ae","#bcc8a9"],FLOOR=["#edbacb","#fbd48f","#c48d6e","#a3a27f","#c0bb97","#cfcfb4","#edbacb"];
+const TRAIL=["#942136","#7c3f00","#54200c","#2f3717","#515a2f","#515a2f","#942136"];   // scene marker colour on each floor
 const LAYERS=[
  {s:.25,at:"rear",hill:FAR,base:10,amp:7,len:.9},
  {s:.45,at:"rear",hill:NEAR,base:5,amp:6.5,len:.62,plants:[0,1,2,3,4,5].flatMap(i=>[[i,"c",-34,14,12,"cypress"],[i,"c",-24,14,8,"cypress"],[i,"c",27,14,9,"cypress"],[i,"l",6,14,10,"cypress"],[i,"r",-8,14,13,"cypress"]])},
@@ -380,11 +376,11 @@ function go(i){const to=Math.max(0,Math.min(N-1,i))*W,from=walk.scrollLeft;if(ca
   if(q<1)requestAnimationFrame(step);else walk.style.scrollSnapType=""})(t0)}
 for(const k of["pointerdown","touchstart"])walk.addEventListener(k,()=>{if(gliding){gliding++;walk.style.scrollSnapType=""}},{passive:true});
 $("#nav").onclick=e=>{const b=e.target.closest("button");if(!b||playing)return;if(b.dataset.i==="0"&&now()===0){part();return}b.id=="prev"?go(cur-1):b.id=="next"?go(cur+1):go(+b.dataset.i)};
-addEventListener("keydown",e=>{if(!open||/INPUT/.test(e.target.tagName)&&e.target.id=="who")return;if(e.key=="ArrowRight"){e.preventDefault();go(now()+1)}if(e.key=="ArrowLeft"){e.preventDefault();go(now()-1)}});
-let wheel=0;walk.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest("#rsvp"))return;e.preventDefault();if(Math.abs(e.deltaY)<8||Date.now()-wheel<750)return;wheel=Date.now();go(now()+Math.sign(e.deltaY))},{passive:false});
+addEventListener("keydown",e=>{if(!open||/INPUT/.test(e.target.tagName))return;if(e.key=="ArrowRight"){e.preventDefault();go(now()+1)}if(e.key=="ArrowLeft"){e.preventDefault();go(now()-1)}});
+let wheel=0;walk.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest("#rsvp,#namecard"))return;e.preventDefault();if(Math.abs(e.deltaY)<8||Date.now()-wheel<750)return;wheel=Date.now();go(now()+Math.sign(e.deltaY))},{passive:false});
 /* ---- petals ---- */
 // per scene: invitation marigolds, Grah Shanti tuberoses, Haldi chrysanthemums, Wedding and RSVP the card's own tuberoses. Each picture holds 3 variants.
-const PETALS=[["marigold",30],["tuberose",29],["chrysanthemum",30],["tuberose",31],["tuberose",29],["marigold",28]];
+const PETALS=[["marigold",30],["tuberose",29],["chrysanthemum",30],["tuberose",31],["tuberose",29],["marigold",28],["marigold",30]];
 // one breeze for the whole garden: every flower in the air drifts with the same gusts
 const breeze=t=>{t/=1000;return 16*Math.sin(t*.23)+10*Math.sin(t*.61+1.3)+6*Math.sin(t*1.7+.4)+(Math.sin(t*.09)>.6?24*Math.sin(t*.9):0)};
 /* each flower is worked out step by step as it falls: it speeds up only until the air holds it back,
@@ -428,7 +424,7 @@ function grow(){intro.hidden=false;intro.className=open?"again":"";intro.textCon
   n.innerHTML=`<div style="height:100%;transform:translateX(-50%)${fl?" scaleX(-1)":""}"><img src="assets/${p}.webp" alt="" style="--t:${3.6+k%5*.5}s;animation-delay:-${k*1.3%4}s"></div>`;intro.append(n)})}
 let playing=false;
 // from the last page: back to the start, and the bagh opens again
-$("#again").onclick=()=>{if(playing)return;gliding++;walk.style.scrollSnapType="none";walk.scrollLeft=0;walk.style.scrollSnapType="";const ink=[...document.querySelectorAll(".panel .r")];ink.forEach(n=>n.style.transition="none");panels.forEach(p=>p.classList.remove("on"));document.body.offsetWidth;ink.forEach(n=>n.style.transition="");part()};
+$("#again").onclick=()=>{if(playing)return;gliding++;walk.style.scrollSnapType="none";walk.scrollLeft=guestName?W:0;walk.style.scrollSnapType="";const ink=[...document.querySelectorAll(".panel .r")];ink.forEach(n=>n.style.transition="none");panels.forEach(p=>p.classList.remove("on"));document.body.offsetWidth;ink.forEach(n=>n.style.transition="");part()};
 async function part(){
  if(playing)return;playing=true;
  if(!calm){grow();if(!open)$("#track").classList.add("seed");await Promise.race([Promise.all([...intro.querySelectorAll("img"),...document.images].map(i=>i.decode().catch(()=>{}))),wait(4000)]);intro.offsetWidth;intro.classList.add("in");await wait(900);panels[0].classList.remove("on");$("#track").classList.add("seed");await wait(300);intro.classList.add("go");
@@ -449,132 +445,44 @@ async function part(){
  const first=e=>{if(want&&tune.paused&&!e.target.closest?.("#snd"))play()};for(const k of["pointerup","touchend","keydown","click"])addEventListener(k,first,true);
  b.onclick=()=>{want=tune.paused;want?play():tune.pause();show()};
  tune.addEventListener("pause",show);document.addEventListener("visibilitychange",()=>{if(document.hidden)tune.pause();else if(want&&tune.played.length)play()})}
-/* ---- who is this? ----
-   assets/guests.js holds the guest list, each entry locked with what the guest types (made by tools/build-guests.mjs).
-   The rules for names, numbers and emails must match that file's. */
-const SAVED="dhruvil-anushka-guest",te=new TextEncoder(),unb=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
-const normName=s=>s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," ").replace(/[^a-z\s]/g," ").split(/\s+/)
-  .filter(w=>w&&!["and","mr","mrs","ms","miss","dr","shri","shree","smt","sri","kum","family","parivar"].includes(w)).join(" ");
-function lookupKey(raw){const t=raw.trim();if(t.includes("@"))return["e:"+t.toLowerCase(),"email"];const d=t.replace(/\D/g,"");
- if(d.length>=7&&d.length>=t.replace(/[\s()+-]/g,"").length*.8)return["p:"+d.slice(-10),"number"];const n=normName(t);return n?["n:"+n,"name"]:[null,""]}
-async function findGuest(k){const G=window.GUEST_LIST;if(!G)throw new Error("list");
- const base=await crypto.subtle.importKey("raw",te.encode(k),"PBKDF2",false,["deriveBits"]);
- const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:unb(G.salt),iterations:G.it},base,384));
- const id=[...bits.slice(0,12)].map(b=>b.toString(16).padStart(2,"0")).join(""),box=G.r[id];if(!box)return null;
- const[iv,ct]=box.split(".").map(unb),key=await crypto.subtle.importKey("raw",bits.slice(16,48),"AES-GCM",false,["decrypt"]);
- return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv},key,ct)))}
-function welcome(g){$("#who").value=g.n;rsvp();const b=$("#notme");b.hidden=false;b.textContent=`Not ${g.n}? Open another invitation`}
-$("#notme").onclick=()=>{try{localStorage.removeItem(SAVED)}catch{}location.reload()};
-function begin(g){scenes(g.e);W=0;build();mark(true);welcome(g);part()}
-const gate=$("#gate"),gmsg=$("#gmsg"),say=(t,err)=>{gmsg.textContent=t;gmsg.className=err?"err":""};
-$("#gf").onsubmit=async e=>{e.preventDefault();const[k,kind]=lookupKey($("#key").value);
- if(!k){say("Please enter your mobile number, email or name.",1);$("#key").focus();return}
- const b=$("#gb");b.setAttribute("aria-busy","true");b.disabled=true;say("Finding your invitation\u2026");
- let g=null;try{g=await findGuest(k)}catch(x){say(x.message=="list"?"The guest list didn't load. Please check your connection and refresh the page.":"Something went wrong. Please try again.",1);b.disabled=false;b.removeAttribute("aria-busy");return}
- b.disabled=false;b.removeAttribute("aria-busy");
- if(g&&g.dup){say(`More than one guest has that ${kind}. Please use your mobile number or email instead.`,1);return}
- if(!g){const tip=kind=="name"?"Check the spelling, or try your mobile number or email.":`Check the ${kind}, or try your ${kind=="email"?"mobile number":"email"} or name.`;
-  say(`We couldn't find an invitation for that. ${tip} If it still doesn't work, please message the family who invited you.`,1);return}
- try{localStorage.setItem(SAVED,JSON.stringify(g))}catch{}
- say("");$("#key").blur();await addressed();gate.classList.add("out");begin(g);setTimeout(()=>gate.remove(),1000)};
-async function addressed(){await wait(calm?200:500)}
-scenes([]);build();mark();
+/* ---- guest lookup via Airtable ---- */
+const SAVED="dhruvil-anushka-guest";
+let guestName="";
+const gmsg=$("#gmsg"),say=(t,err)=>{gmsg.textContent=t;gmsg.className=err?"err":""};
 
-if(!window.GUEST_LIST||new URLSearchParams(location.search).has("test")){
-  const testWrap=document.createElement("div");
-  testWrap.id="test-panel";
-  testWrap.innerHTML=`<style>
-    #test-panel{position:fixed;inset:0;z-index:40;background:#fffaf3;overflow-y:auto;font-family:var(--serif);color:var(--olive);padding:24px 16px}
-    #test-panel h2{color:var(--maroon);margin:0 0 4px;font-size:22px;font-weight:400}
-    #test-panel .sub{font-size:13px;color:var(--olive);margin:0 0 20px}
-    #test-panel .badge{display:inline-block;background:var(--maroon);color:#fff;font-size:11px;padding:2px 8px;border-radius:3px;margin-left:8px;vertical-align:middle}
-    #test-panel .guest-list{list-style:none;padding:0;margin:0 0 24px}
-    #test-panel .guest-list li{border-bottom:1px solid #e6dcc6;padding:0}
-    #test-panel .guest-list button{width:100%;text-align:left;padding:14px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:inherit;color:var(--olive);background:none;border:0;cursor:pointer;min-height:52px}
-    #test-panel .guest-list button:hover{background:#f4f0e4}
-    #test-panel .gname{font-size:16px;color:var(--maroon);flex:1}
-    #test-panel .tags{display:flex;gap:6px;flex-wrap:wrap}
-    #test-panel .tag{font-size:11px;padding:2px 7px;border-radius:3px;border:1px solid}
-    #test-panel .tag.on{background:#515a2f;color:#fff;border-color:#515a2f}
-    #test-panel .tag.off{color:#aaa;border-color:#ddd}
-    #test-panel .or-new{margin:0 0 10px;font-size:14px;color:var(--olive)}
-    #test-panel .new-row{display:flex;gap:8px;margin-bottom:24px}
-    #test-panel .new-row input{flex:1;height:44px;border:0;border-bottom:1px solid var(--maroon);background:none;font:17px var(--serif);color:var(--maroon);border-radius:0}
-    #test-panel .new-row input:focus{outline:0;border-bottom-width:2px}
-    #test-panel .go-btn{min-height:44px;padding:0 18px;background:var(--olive);color:var(--cream);font:14px var(--serif);border:0;cursor:pointer;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
-    #test-panel .empty{font-size:14px;color:#aaa;padding:20px 0;text-align:center}
-    #test-panel .err{color:var(--maroon);font-size:14px;margin:8px 0}
-    #test-panel .loading{font-size:14px;padding:30px 0;text-align:center;color:var(--olive)}
-  </style>
-  <h2>Test Mode<span class="badge">DEV</span></h2>
-  <p class="sub">Guests loaded from Airtable RSVP table. Pick a guest to open their invite.</p>
-  <div id="test-loading" class="loading">Loading guests from Airtable...</div>
-  <ul class="guest-list" id="test-guests" hidden></ul>
-  <p class="or-new" id="test-or" hidden>Or enter a new name:</p>
-  <div class="new-row" id="test-new" hidden>
-    <input id="test-name" placeholder="Guest name">
-    <button class="go-btn" id="test-go">Open</button>
-  </div>
-  <p id="test-err" class="err" hidden></p>`;
-  document.body.append(testWrap);
-  gate.hidden=true;
+function openInvite(name,events){
+ try{localStorage.setItem(SAVED,JSON.stringify({n:name,e:events}))}catch{}
+ guestName=name;scenes(events);W=0;build();mark(true);
+ $("#who").textContent=name;$("#say").textContent="";$("#say").className="";$("#send").textContent="Send RSVP";rsvp();
+ const b=$("#notme");b.hidden=false;b.textContent=`Not ${name}? Enter a different name`;
+ go(1)}
 
-  const testGuests=document.getElementById("test-guests");
-  const testLoading=document.getElementById("test-loading");
-  const testOr=document.getElementById("test-or");
-  const testNew=document.getElementById("test-new");
-  const testErr=document.getElementById("test-err");
-  const testNameInput=document.getElementById("test-name");
+$("#notme").onclick=()=>{
+ try{localStorage.removeItem(SAVED)}catch{}
+ guestName="";$("#who").textContent="";$("#notme").hidden=true;
+ scenes([]);W=0;build();mark(true);go(0);say("");
+ $("#gname").value="";setTimeout(()=>$("#gname").focus({preventScroll:true}),100)};
 
-  function openTestInvite(name,events){
-    testWrap.remove();
-    gate.remove();
-    const g={n:name,e:events};
-    try{localStorage.setItem(SAVED,JSON.stringify(g))}catch{}
-    begin(g);
-  }
+$("#nameform").onsubmit=async e=>{e.preventDefault();
+ const name=$("#gname").value.trim();
+ if(!name){say("Please enter your name.",1);$("#gname").focus();return}
+ const btn=$("#gfind");btn.setAttribute("aria-busy","true");btn.disabled=true;
+ say("Finding your invitation\u2026");
+ try{const res=await fetch("/api/lookup?name="+encodeURIComponent(name));
+  if(!res.ok)throw new Error();const data=await res.json();
+  if(!data.found){say("We couldn\u2019t find an invitation for that name. Please check the spelling, or contact the family who invited you.",1);return}
+  say("");openInvite(data.name,data.events)}
+ catch{say("Something went wrong. Please try again.",1)}
+ finally{btn.disabled=false;btn.removeAttribute("aria-busy")}};
 
-  fetch("/api/guests").then(r=>r.ok?r.json():Promise.reject()).then(guests=>{
-    testLoading.hidden=true;
-    testGuests.hidden=false;
-    testOr.hidden=false;
-    testNew.hidden=false;
-    if(!guests.length){
-      testGuests.innerHTML='<li class="empty">No guests in Airtable yet. Enter a name below to start.</li>';
-    } else {
-      testGuests.innerHTML=guests.map(g=>{
-        const evts=[];
-        if(g.grah)evts.push("grah");
-        if(g.haldi)evts.push("haldi");
-        if(g.wedding)evts.push("wedding");
-        const allEvts=["grah","haldi","wedding"];
-        const names={"grah":"Grah Shanti","haldi":"Haldi","wedding":"Wedding"};
-        return `<li><button data-name="${g.name.replace(/"/g,"&quot;")}" data-events="${(evts.length?evts:allEvts).join(",")}">
-          <span class="gname">${g.name}</span>
-          <span class="tags">${allEvts.map(e=>`<span class="tag ${evts.includes(e)||!evts.length?"on":"off"}">${names[e]}</span>`).join("")}</span>
-        </button></li>`;
-      }).join("");
-    }
-  }).catch(()=>{
-    testLoading.textContent="Could not load guests. Is the dev server running with .env configured?";
-  });
-
-  testGuests.addEventListener("click",e=>{
-    const btn=e.target.closest("button[data-name]");
-    if(!btn)return;
-    openTestInvite(btn.dataset.name,btn.dataset.events.split(","));
-  });
-
-  document.getElementById("test-go").onclick=()=>{
-    const name=testNameInput.value.trim();
-    if(!name){testErr.textContent="Enter a name.";testErr.hidden=false;return}
-    openTestInvite(name,["grah","haldi","wedding"]);
-  };
-  testNameInput.addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("test-go").click()});
-} else {
 {let g=null;try{g=JSON.parse(localStorage.getItem(SAVED))}catch{}
- if(g&&Array.isArray(g.e)&&g.e.some(k=>EVENTS[k])){gate.remove();begin(g)}else setTimeout(()=>$("#key").focus({preventScroll:true}),50)}
-}
+ if(g&&Array.isArray(g.e)&&g.e.some(k=>EVENTS[k])){scenes(g.e);W=0;build();mark(true);
+  guestName=g.n;$("#who").textContent=g.n;rsvp();
+  const b=$("#notme");b.hidden=false;b.textContent=`Not ${g.n}? Enter a different name`;
+  walk.scrollLeft=innerWidth}
+ else{scenes([]);build();mark()}}
+part().then(()=>{if(!guestName)setTimeout(()=>$("#gname").focus({preventScroll:true}),100)});
+
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==W||Math.abs(walk.clientHeight-H)>120)build()},120)});
 
 }
