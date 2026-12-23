@@ -1,0 +1,53 @@
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { join, extname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL(".", import.meta.url));
+
+const env = await readFile(join(root, ".env"), "utf8").catch(() => "");
+for (const line of env.split("\n")) {
+  const m = line.match(/^(\w+)=(.+)$/);
+  if (m) process.env[m[1]] = m[2];
+}
+
+const MIME = {
+  ".html": "text/html", ".css": "text/css", ".js": "application/javascript",
+  ".mjs": "application/javascript", ".json": "application/json",
+  ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2",
+  ".mp3": "audio/mpeg", ".png": "image/png", ".jpg": "image/jpeg",
+};
+
+const fn = await import("./netlify/functions/rsvp.mjs");
+
+createServer(async (req, res) => {
+  if (req.method === "POST" && req.url === "/api/rsvp") {
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    const request = new Request("http://localhost/api/rsvp", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: Buffer.concat(chunks),
+    });
+    try {
+      const response = await fn.default(request);
+      res.writeHead(response.status, { "content-type": "application/json" });
+      res.end(await response.text());
+    } catch (e) {
+      console.error(e);
+      res.writeHead(500);
+      res.end("Server error");
+    }
+    return;
+  }
+
+  const path = req.url === "/" ? "/index.html" : req.url.split("?")[0];
+  try {
+    const data = await readFile(join(root, "public", path));
+    res.writeHead(200, { "content-type": MIME[extname(path)] || "application/octet-stream" });
+    res.end(data);
+  } catch {
+    res.writeHead(404);
+    res.end("Not found");
+  }
+}).listen(8888, () => console.log("Local dev server: http://localhost:8888"));
