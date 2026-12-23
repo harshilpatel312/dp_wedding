@@ -19,8 +19,23 @@ const MIME = {
 };
 
 const fn = await import("./netlify/functions/rsvp.mjs");
+const guestsFn = await import("./netlify/functions/guests.mjs");
 
 createServer(async (req, res) => {
+  if (req.method === "GET" && req.url.startsWith("/api/guests")) {
+    try {
+      const request = new Request("http://localhost/api/guests");
+      const response = await guestsFn.default(request);
+      res.writeHead(response.status, { "content-type": "application/json" });
+      res.end(await response.text());
+    } catch (e) {
+      console.error(e);
+      res.writeHead(500);
+      res.end("Server error");
+    }
+    return;
+  }
+
   if (req.method === "POST" && req.url === "/api/rsvp") {
     const chunks = [];
     for await (const c of req) chunks.push(c);
@@ -41,7 +56,8 @@ createServer(async (req, res) => {
     return;
   }
 
-  const path = req.url === "/" ? "/index.html" : req.url.split("?")[0];
+  const raw = req.url.split("?")[0];
+  const path = raw === "/" ? "/index.html" : raw;
   try {
     const data = await readFile(join(root, "public", path));
     res.writeHead(200, { "content-type": MIME[extname(path)] || "application/octet-stream" });

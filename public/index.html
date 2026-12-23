@@ -200,7 +200,7 @@ fieldset{border:0;margin:12px 0 0;padding:0}
 <audio id="tune" src="assets/music.mp3" loop preload="auto"></audio>
 <nav id="nav" aria-label="Scenes"></nav>
 
-<script src="assets/guests.js"></script>
+<script src="assets/guests.js" onerror=""></script>
 <script>
 /* ============ EDIT HERE ============ */
 // Weekdays are worked out from these dates, so they can never disagree.
@@ -479,8 +479,102 @@ $("#gf").onsubmit=async e=>{e.preventDefault();const[k,kind]=lookupKey($("#key")
  say("");$("#key").blur();await addressed();gate.classList.add("out");begin(g);setTimeout(()=>gate.remove(),1000)};
 async function addressed(){await wait(calm?200:500)}
 scenes([]);build();mark();
+
+if(!window.GUEST_LIST||new URLSearchParams(location.search).has("test")){
+  const testWrap=document.createElement("div");
+  testWrap.id="test-panel";
+  testWrap.innerHTML=`<style>
+    #test-panel{position:fixed;inset:0;z-index:40;background:#fffaf3;overflow-y:auto;font-family:var(--serif);color:var(--olive);padding:24px 16px}
+    #test-panel h2{color:var(--maroon);margin:0 0 4px;font-size:22px;font-weight:400}
+    #test-panel .sub{font-size:13px;color:var(--olive);margin:0 0 20px}
+    #test-panel .badge{display:inline-block;background:var(--maroon);color:#fff;font-size:11px;padding:2px 8px;border-radius:3px;margin-left:8px;vertical-align:middle}
+    #test-panel .guest-list{list-style:none;padding:0;margin:0 0 24px}
+    #test-panel .guest-list li{border-bottom:1px solid #e6dcc6;padding:0}
+    #test-panel .guest-list button{width:100%;text-align:left;padding:14px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:inherit;color:var(--olive);background:none;border:0;cursor:pointer;min-height:52px}
+    #test-panel .guest-list button:hover{background:#f4f0e4}
+    #test-panel .gname{font-size:16px;color:var(--maroon);flex:1}
+    #test-panel .tags{display:flex;gap:6px;flex-wrap:wrap}
+    #test-panel .tag{font-size:11px;padding:2px 7px;border-radius:3px;border:1px solid}
+    #test-panel .tag.on{background:#515a2f;color:#fff;border-color:#515a2f}
+    #test-panel .tag.off{color:#aaa;border-color:#ddd}
+    #test-panel .or-new{margin:0 0 10px;font-size:14px;color:var(--olive)}
+    #test-panel .new-row{display:flex;gap:8px;margin-bottom:24px}
+    #test-panel .new-row input{flex:1;height:44px;border:0;border-bottom:1px solid var(--maroon);background:none;font:17px var(--serif);color:var(--maroon);border-radius:0}
+    #test-panel .new-row input:focus{outline:0;border-bottom-width:2px}
+    #test-panel .go-btn{min-height:44px;padding:0 18px;background:var(--olive);color:var(--cream);font:14px var(--serif);border:0;cursor:pointer;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+    #test-panel .empty{font-size:14px;color:#aaa;padding:20px 0;text-align:center}
+    #test-panel .err{color:var(--maroon);font-size:14px;margin:8px 0}
+    #test-panel .loading{font-size:14px;padding:30px 0;text-align:center;color:var(--olive)}
+  </style>
+  <h2>Test Mode<span class="badge">DEV</span></h2>
+  <p class="sub">Guests loaded from Airtable RSVP table. Pick a guest to open their invite.</p>
+  <div id="test-loading" class="loading">Loading guests from Airtable...</div>
+  <ul class="guest-list" id="test-guests" hidden></ul>
+  <p class="or-new" id="test-or" hidden>Or enter a new name:</p>
+  <div class="new-row" id="test-new" hidden>
+    <input id="test-name" placeholder="Guest name">
+    <button class="go-btn" id="test-go">Open</button>
+  </div>
+  <p id="test-err" class="err" hidden></p>`;
+  document.body.append(testWrap);
+  gate.hidden=true;
+
+  const testGuests=document.getElementById("test-guests");
+  const testLoading=document.getElementById("test-loading");
+  const testOr=document.getElementById("test-or");
+  const testNew=document.getElementById("test-new");
+  const testErr=document.getElementById("test-err");
+  const testNameInput=document.getElementById("test-name");
+
+  function openTestInvite(name,events){
+    testWrap.remove();
+    gate.remove();
+    const g={n:name,e:events};
+    try{localStorage.setItem(SAVED,JSON.stringify(g))}catch{}
+    begin(g);
+  }
+
+  fetch("/api/guests").then(r=>r.ok?r.json():Promise.reject()).then(guests=>{
+    testLoading.hidden=true;
+    testGuests.hidden=false;
+    testOr.hidden=false;
+    testNew.hidden=false;
+    if(!guests.length){
+      testGuests.innerHTML='<li class="empty">No guests in Airtable yet. Enter a name below to start.</li>';
+    } else {
+      testGuests.innerHTML=guests.map(g=>{
+        const evts=[];
+        if(g.grah)evts.push("grah");
+        if(g.haldi)evts.push("haldi");
+        if(g.wedding)evts.push("wedding");
+        const allEvts=["grah","haldi","wedding"];
+        const names={"grah":"Grah Shanti","haldi":"Haldi","wedding":"Wedding"};
+        return `<li><button data-name="${g.name.replace(/"/g,"&quot;")}" data-events="${(evts.length?evts:allEvts).join(",")}">
+          <span class="gname">${g.name}</span>
+          <span class="tags">${allEvts.map(e=>`<span class="tag ${evts.includes(e)||!evts.length?"on":"off"}">${names[e]}</span>`).join("")}</span>
+        </button></li>`;
+      }).join("");
+    }
+  }).catch(()=>{
+    testLoading.textContent="Could not load guests. Is the dev server running with .env configured?";
+  });
+
+  testGuests.addEventListener("click",e=>{
+    const btn=e.target.closest("button[data-name]");
+    if(!btn)return;
+    openTestInvite(btn.dataset.name,btn.dataset.events.split(","));
+  });
+
+  document.getElementById("test-go").onclick=()=>{
+    const name=testNameInput.value.trim();
+    if(!name){testErr.textContent="Enter a name.";testErr.hidden=false;return}
+    openTestInvite(name,["grah","haldi","wedding"]);
+  };
+  testNameInput.addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("test-go").click()});
+} else {
 {let g=null;try{g=JSON.parse(localStorage.getItem(SAVED))}catch{}
  if(g&&Array.isArray(g.e)&&g.e.some(k=>EVENTS[k])){gate.remove();begin(g)}else setTimeout(()=>$("#key").focus({preventScroll:true}),50)}
+}
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==W||Math.abs(walk.clientHeight-H)>120)build()},120)});
 
 }
