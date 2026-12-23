@@ -424,9 +424,9 @@ function grow(){intro.hidden=false;intro.className=open?"again":"";intro.textCon
   n.innerHTML=`<div style="height:100%;transform:translateX(-50%)${fl?" scaleX(-1)":""}"><img src="assets/${p}.webp" alt="" style="--t:${3.6+k%5*.5}s;animation-delay:-${k*1.3%4}s"></div>`;intro.append(n)})}
 let playing=false;
 // from the last page: back to the start, and the bagh opens again
-$("#again").onclick=()=>{if(playing)return;gliding++;walk.style.scrollSnapType="none";walk.scrollLeft=guestName?W:0;walk.style.scrollSnapType="";const ink=[...document.querySelectorAll(".panel .r")];ink.forEach(n=>n.style.transition="none");panels.forEach(p=>p.classList.remove("on"));document.body.offsetWidth;ink.forEach(n=>n.style.transition="");part()};
+$("#again").onclick=()=>{if(playing)return;gliding++;walk.style.scrollSnapType="none";walk.scrollLeft=0;walk.style.scrollSnapType="";const ink=[...document.querySelectorAll(".panel .r")];ink.forEach(n=>n.style.transition="none");panels.forEach(p=>p.classList.remove("on"));document.body.offsetWidth;ink.forEach(n=>n.style.transition="");part()};
 async function part(){
- if(playing)return;playing=true;
+ if(playing)return;playing=true;tuneCtrl.play();
  if(!calm){grow();if(!open)$("#track").classList.add("seed");await Promise.race([Promise.all([...intro.querySelectorAll("img"),...document.images].map(i=>i.decode().catch(()=>{}))),wait(4000)]);intro.offsetWidth;intro.classList.add("in");await wait(900);panels[0].classList.remove("on");$("#track").classList.add("seed");await wait(300);intro.classList.add("go");
   /* walking in, as in the reference: the bagh is three layers deep, and each layer slides away to its own side as one piece.
      Every tree goes to the side it stands on; the nearest layer leaves first and fastest, the far trees last and slowest. */
@@ -439,26 +439,24 @@ async function part(){
  else{intro.hidden=true;open=true;mark(true)}
  playing=false}
 /* ---- music: 1:04 to 1:31 of the song, looped ----  phones only allow sound after a touch, so it begins with the guest's first tap or swipe */
-{const tune=$("#tune"),b=$("#snd");let want=true;
+const tuneCtrl=(()=>{const tune=$("#tune"),b=$("#snd");let want=true;
  const show=()=>b.setAttribute("aria-pressed",String(!tune.paused)),play=()=>tune.play().then(show,show);
- tune.volume=.55;play();
+ tune.volume=.55;
  const first=e=>{if(want&&tune.paused&&!e.target.closest?.("#snd"))play()};for(const k of["pointerup","touchend","keydown","click"])addEventListener(k,first,true);
  b.onclick=()=>{want=tune.paused;want?play():tune.pause();show()};
- tune.addEventListener("pause",show);document.addEventListener("visibilitychange",()=>{if(document.hidden)tune.pause();else if(want&&tune.played.length)play()})}
+ tune.addEventListener("pause",show);document.addEventListener("visibilitychange",()=>{if(document.hidden)tune.pause();else if(want&&tune.played.length)play()});
+ return{play}})()
 /* ---- guest lookup via Airtable ---- */
-const SAVED="dhruvil-anushka-guest";
 let guestName="";
 const gmsg=$("#gmsg"),say=(t,err)=>{gmsg.textContent=t;gmsg.className=err?"err":""};
 
 function openInvite(name,events){
- try{localStorage.setItem(SAVED,JSON.stringify({n:name,e:events}))}catch{}
  guestName=name;scenes(events);W=0;build();mark(true);
  $("#who").textContent=name;$("#say").textContent="";$("#say").className="";$("#send").textContent="Send RSVP";rsvp();
  const b=$("#notme");b.hidden=false;b.textContent=`Not ${name}? Enter a different name`;
  go(1)}
 
 $("#notme").onclick=()=>{
- try{localStorage.removeItem(SAVED)}catch{}
  guestName="";$("#who").textContent="";$("#notme").hidden=true;
  scenes([]);W=0;build();mark(true);go(0);say("");
  $("#gname").value="";setTimeout(()=>$("#gname").focus({preventScroll:true}),100)};
@@ -475,13 +473,8 @@ $("#nameform").onsubmit=async e=>{e.preventDefault();
  catch{say("Something went wrong. Please try again.",1)}
  finally{btn.disabled=false;btn.removeAttribute("aria-busy")}};
 
-{let g=null;try{g=JSON.parse(localStorage.getItem(SAVED))}catch{}
- if(g&&Array.isArray(g.e)&&g.e.some(k=>EVENTS[k])){scenes(g.e);W=0;build();mark(true);
-  guestName=g.n;$("#who").textContent=g.n;rsvp();
-  const b=$("#notme");b.hidden=false;b.textContent=`Not ${g.n}? Enter a different name`;
-  walk.scrollLeft=innerWidth}
- else{scenes([]);build();mark()}}
-part().then(()=>{if(!guestName)setTimeout(()=>$("#gname").focus({preventScroll:true}),100)});
+scenes([]);build();mark();
+part().then(()=>setTimeout(()=>$("#gname").focus({preventScroll:true}),100));
 
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==W||Math.abs(walk.clientHeight-H)>120)build()},120)});
 
