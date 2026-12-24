@@ -155,6 +155,11 @@ fieldset{border:0;margin:12px 0 0;padding:0}
 #gname:focus{outline:0;border-bottom-width:2px}#gname:focus::placeholder{opacity:.55}
 #gfind{margin-top:16px;align-self:stretch;width:100%;min-height:44px}#gfind[aria-busy=true]{opacity:.7}
 #gmsg{min-height:2.8em;margin:8px 0 0;font-size:13.5px;line-height:1.4;color:var(--olive);text-align:center}#gmsg.err{color:var(--maroon)}
+#gpicks{list-style:none;margin:12px 0 0;padding:0}
+#gpicks li{margin:0}
+#gpicks button{display:block;width:100%;padding:12px 14px;border:0;border-bottom:1px solid #e6dcc6;background:none;font:400 15px/1.3 var(--serif);color:var(--maroon);text-align:left;cursor:pointer;transition:background .15s}
+#gpicks button:hover,#gpicks button:focus-visible{background:#f5ece0}
+#gpicks button:last-child{border-bottom:0}
 </style>
 
 <main id="walk" tabindex="-1" aria-label="Wedding invitation, swipe sideways">
@@ -167,6 +172,7 @@ fieldset{border:0;margin:12px 0 0;padding:0}
      <input id="gname" placeholder="Your name as on the invitation" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="120" enterkeyhint="go">
      <button class="btn hex" id="gfind" type="submit">Find my invitation</button>
      <p id="gmsg" role="status"></p>
+     <ul id="gpicks" hidden></ul>
     </form></div>
    </section>
    <!-- the invitation and the ceremonies are written here by the script -->
@@ -460,15 +466,24 @@ $("#notme").onclick=()=>{
  scenes([]);W=0;build();mark(true);go(0);say("");
  $("#gname").value="";setTimeout(()=>$("#gname").focus({preventScroll:true}),100)};
 
+function showPicks(matches){
+ const ul=$("#gpicks");ul.innerHTML="";ul.hidden=false;
+ matches.forEach(m=>{const li=document.createElement("li");
+  const b=document.createElement("button");b.type="button";b.textContent=m.name;
+  b.onclick=()=>{ul.hidden=true;ul.innerHTML="";say("");openInvite(m.name,m.events)};
+  li.append(b);ul.append(li)})}
+
 $("#nameform").onsubmit=async e=>{e.preventDefault();
  const name=$("#gname").value.trim();
  if(!name){say("Please enter your name.",1);$("#gname").focus();return}
+ $("#gpicks").hidden=true;$("#gpicks").innerHTML="";
  const btn=$("#gfind");btn.setAttribute("aria-busy","true");btn.disabled=true;
  say("Finding your invitation\u2026");
  try{const res=await fetch("/api/lookup?name="+encodeURIComponent(name));
   if(!res.ok)throw new Error();const data=await res.json();
   if(!data.found){say("We couldn\u2019t find an invitation for that name. Please check the spelling, or contact the family who invited you.",1);return}
-  say("");openInvite(data.name,data.events)}
+  if(data.matches.length===1){say("");openInvite(data.matches[0].name,data.matches[0].events)}
+  else{say("Multiple invitations found. Please select yours:");showPicks(data.matches)}}
  catch{say("Something went wrong. Please try again.",1)}
  finally{btn.disabled=false;btn.removeAttribute("aria-busy")}};
 

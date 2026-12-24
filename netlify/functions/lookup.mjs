@@ -4,17 +4,22 @@ const EVENT_MAP = {
   "Wedding": "wedding",
 };
 
+const TITLE_RE = /^(mr\.?|mrs\.?|ms\.?|dr\.?|shri\.?|smt\.?)\s+/i;
+function firstName(full) {
+  return (full.replace(TITLE_RE, "").split(/[\s.]+/)[0] || "").toLowerCase();
+}
+
 export default async (req) => {
   const url = new URL(req.url, "http://localhost");
   const name = (url.searchParams.get("name") || "").trim();
   if (!name) return Response.json({ found: false }, { status: 400 });
 
   const { AIRTABLE_TOKEN, AIRTABLE_BASE_ID } = process.env;
-  const formula = `LOWER({Name})=LOWER("${name.replace(/"/g, '\\"')}")`;
+  const escaped = name.replace(/"/g, '\\"');
+  const formula = `FIND(LOWER("${escaped}"),LOWER({Name}))`;
   const qs = new URLSearchParams({
     filterByFormula: formula,
     "fields[]": "Name",
-    maxRecords: "1",
   });
   qs.append("fields[]", "Invited To");
 
@@ -29,14 +34,18 @@ export default async (req) => {
   }
 
   const { records } = await res.json();
-  if (!records.length) return Response.json({ found: false });
+  const input = name.toLowerCase();
+  const matches = records
+    .filter((rec) => firstName(rec.fields.Name || "").includes(input))
+    .map((rec) => ({
+      name: rec.fields.Name,
+      events: (rec.fields["Invited To"] || [])
+        .map((v) => EVENT_MAP[v])
+        .filter(Boolean),
+    }));
+  if (!matches.length) return Response.json({ found: false });
 
-  const r = records[0].fields;
-  const events = (r["Invited To"] || [])
-    .map((v) => EVENT_MAP[v])
-    .filter(Boolean);
-
-  return Response.json({ found: true, name: r.Name, events });
+  return Response.json({ found: true, matches });
 };
 
 export const config = { path: "/api/lookup", method: "GET" };
