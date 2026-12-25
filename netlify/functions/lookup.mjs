@@ -6,7 +6,7 @@ const EVENT_MAP = {
 
 const TITLE_RE = /^(mr\.?|mrs\.?|ms\.?|dr\.?|shri\.?|smt\.?)\s+/i;
 function firstName(full) {
-  return (full.replace(TITLE_RE, "").split(/[\s.]+/)[0] || "").toLowerCase();
+  return (full.trim().replace(TITLE_RE, "").split(/[\s.]+/)[0] || "").toLowerCase();
 }
 
 export default async (req) => {
@@ -15,8 +15,9 @@ export default async (req) => {
   if (!name) return Response.json({ found: false }, { status: 400 });
 
   const { AIRTABLE_TOKEN, AIRTABLE_BASE_ID } = process.env;
-  const escaped = name.replace(/"/g, '\\"');
-  const formula = `FIND(LOWER("${escaped}"),LOWER({Name}))`;
+  const search = firstName(name);
+  const escaped = search.replace(/"/g, '\\"');
+  const formula = `FIND("${escaped}",LOWER({Name}))`;
   const qs = new URLSearchParams({
     filterByFormula: formula,
     "fields[]": "Name",
@@ -34,9 +35,9 @@ export default async (req) => {
   }
 
   const { records } = await res.json();
-  const input = name.toLowerCase();
+  const inputFirst = firstName(name);
   const matches = records
-    .filter((rec) => firstName(rec.fields.Name || "").includes(input))
+    .filter((rec) => firstName(rec.fields.Name || "").includes(inputFirst))
     .map((rec) => ({
       name: rec.fields.Name,
       events: (rec.fields["Invited To"] || [])
