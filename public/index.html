@@ -241,7 +241,7 @@ const ceremony=e=>{const d=day(e),[t,dy]=e.title,top=BOX[t][1]+dy,end=BOX[e.foot
 
 /* ---- scenes ---- */
 let ON=[],THEMES=[],panels=[],N=0;const walk=$("#walk");
-function scenes(keys){ON=keys.filter(k=>EVENTS[k]).map(k=>EVENTS[k]);
+function scenes(keys){ON=Object.keys(EVENTS).filter(k=>keys.includes(k)).map(k=>EVENTS[k]);
  document.querySelectorAll(".made").forEach(n=>n.remove());
  if(ON.length){THEMES=[6,0,...ON.map(e=>e.theme),4,5];
   $("#last").hidden=false;document.querySelector(".panel.end").hidden=false;
